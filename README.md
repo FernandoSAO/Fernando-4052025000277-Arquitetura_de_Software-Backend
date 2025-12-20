@@ -1,12 +1,26 @@
-# API de inclusão de faturas de pagamento e empresas
+# API de inclusão de faturas e empresas
 
-Esta API tem como objetivo a inclusão de faturas de pagamento e suas empresas, a possibilidade da busca por todas as faturas
-ou empresas, procura de todas as faturas de uma empresa, procura de empresas por cnpj, faturas por cnpj e seu número e 
-exclusão de empresas e faturas da base.
-Conta também com verificações de integridade na base tais como a existência da empresa quando a fatura for inscrita e
-da existência de faturas quando uma empresa for excluída. 
+Esta API tem como objetivo a gestão de faturas de recebimento e pagamento.
+
+Tem como funcionalidades:
+
+    - inclusão de faturas de pagamento (URL: /addPaymentInvoice  método: post);
+    - inclusão de faturas de recebimento (URL: /addReceiptInvoice  método: post);
+    - inclusão de empresas (URL: /addCompany  método: post);
+    - busca de logradouro, bairro e UF a partir do CEP, utilizando a API dos Correios (ViaCEP) (URL: /getCEPInformation  método: get);
+    - busca por faturas de pagamento a partir de um sistema de filtros (URL: /getPaymentInvoicesByFilters  método: get);
+    - busca por faturas de recebimento a partir de um sistema de filtros (URL: /getReceiptInvoicesByFilters  método: get);
+    - busca por empresas a partir de um sistema de filtros (URL: /getCompaniesByFilters  método: get);
+    - alteração do estado de faturas de pagamento (aberto -> fechado) (URL: /markPaymentInvoicePaid  método: patch);
+    - alteração do estado de faturas de recebimento (aberto -> fechado) (URL: /markReceiptInvoicePaid  método: patch);
+    - exclusão de faturas de pagamento (URL: /deletePaymentInvoice  método: delete);
+    - exclusão de faturas de recebimento (URL: /deleteReceiptInvoice  método: delete);
+    - exclusão de empresas (URL: /deleteCompany  método: delete);
+
+O sitema foi contruído em python utilizando como base dados o SQLite e mircoframework flask.
 
 ---
+
 ## Como executar 
 
 Será necessário ter todas as libs python listadas no `requirements.txt` instaladas.
