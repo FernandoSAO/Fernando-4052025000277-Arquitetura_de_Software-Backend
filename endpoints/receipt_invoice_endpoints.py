@@ -32,7 +32,7 @@ def configure_receipt_invoice_endpoints(app):
             receipt_invoice_number=form.ReceiptInvoiceNumber,
             receipt_company_cnpj=form.ReceiptInvoiceCompanyCNPJ,
             receipt_value=form.ReceiptValue,
-            receipt_receipt_date=receipt_date_iso
+            receipt_payment_date=receipt_date_iso
         )
 
         logger.debug(f"Adicionando fatura de recebimento número '{invoice.receipt_invoice_number}'")
@@ -85,7 +85,7 @@ def configure_receipt_invoice_endpoints(app):
 
         # inicia sessão e query
         session = Session()
-        invoices_query = session.query(ReceiptInvoice).order_by(desc(ReceiptInvoice.payment_payment_date))
+        invoices_query = session.query(ReceiptInvoice).order_by(desc(ReceiptInvoice.receipt_payment_date))
 
         # Validação de status
         valid_status = ["aberta", "fechada", "atrasada", "todas"]
@@ -113,7 +113,7 @@ def configure_receipt_invoice_endpoints(app):
         elif receipt_invoice_status == "atrasada":
             invoices_query = invoices_query.filter(
                 ReceiptInvoice.receipt_paid_date == None,
-                ReceiptInvoice.receipt_receipt_date < today_int
+                ReceiptInvoice.receipt_payment_date < today_int
             )
             
         # Executa query
@@ -131,12 +131,12 @@ def configure_receipt_invoice_endpoints(app):
         for inv in invoices:
             if inv.receipt_paid_date is not None:
                 status = "fechada"
-            elif inv.receipt_receipt_date < today_int:
+            elif inv.receipt_payment_date < today_int:
                 status = "atrasada"
             else:
                 status = "aberta"
 
-            date_str = str(inv.receipt_receipt_date)  # "20251210"
+            date_str = str(inv.receipt_payment_date)  # "20251210"
             date_str = f"{date_str[6:8]}/{date_str[4:6]}/{date_str[0:4]}"
 
             result.append({
