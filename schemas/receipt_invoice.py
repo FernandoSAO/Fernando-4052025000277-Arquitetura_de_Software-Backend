@@ -55,7 +55,7 @@ def show_receipt_invoices(receipt_invoices: List[ReceiptInvoice]):
             "ReceiptInvoiceNumber": invoice.receipt_invoice_number,
             "ReceiptInvoiceCompanyCNPJ": invoice.receipt_company_cnpj,
             "ReceiptValue": invoice.receipt_value,
-            "ReceiptInvoiceReceiptDate": invoice.receipt_receipt_date
+            "ReceiptInvoiceReceiptDate": invoice.receipt_payment_date
         })
 
     return {"receipt_invoices": result}

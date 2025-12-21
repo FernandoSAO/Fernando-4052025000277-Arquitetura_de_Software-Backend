@@ -12,7 +12,7 @@ class ReceiptInvoice(Base):
     receipt_invoice_number = Column(String(40))
     receipt_company_cnpj = Column(String(40), ForeignKey('CompaniesTable.company_cnpj'))
     receipt_value = Column(Float)
-    receipt_receipt_date = Column(Integer)
+    receipt_payment_date = Column(Integer)
     receipt_paid_date = Column(DateTime, nullable=True)
     receipt_insertion_date = Column(DateTime, default=datetime.now)
 
@@ -21,7 +21,7 @@ class ReceiptInvoice(Base):
     )
 
     def __init__(self, receipt_invoice_number:str, receipt_company_cnpj:str, receipt_value:float,
-                receipt_receipt_date:int):
+                receipt_payment_date:int):
         """
         Cria uma Fatura
 
@@ -38,7 +38,7 @@ class ReceiptInvoice(Base):
         self.receipt_invoice_number = receipt_invoice_number
         self.receipt_company_cnpj = receipt_company_cnpj
         self.receipt_value = receipt_value
-        self.receipt_receipt_date = receipt_receipt_date
+        self.receipt_payment_date = receipt_payment_date
 
     def mark_as_paid(self, paid_date: datetime = None):
         """
